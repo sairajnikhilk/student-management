@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+   
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='manage.css') }}">
+
+</head>
+
+<body>
+
+    
+
+    <div class="sidebar">
+
+        <h2>SMS</h2>
+
+        <ul>
+
+            <li><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+
+            <li><i class="fa-solid fa-users"></i> Students</li>
+
+            <li><i class="fa-solid fa-chart-pie"></i> Analytics</li>
+
+            <li><i class="fa-solid fa-gear"></i> Settings</li>
+
+        </ul>
+
+    </div>
+
+
+
+    <div class="main">
+
+        <!-- Navbar -->
+
+        <div class="navbar">
+
+            <h1>Student Management Dashboard</h1>
+
+            <button id="openModal">
+                <i class="fa-solid fa-plus"></i>
+              
+            </button>
+
+        </div>
+
+    
+
+        <div class="cards">
+
+            <div class="card">
+                <h2 id="totalStudents">0</h2>
+                <p>Total Students</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalCourses">0</h2>
+                <p>Total Courses</p>
+            </div>
+
+        </div>
+
+     
+
+        <div class="chart-container">
+            <canvas id="courseChart"></canvas>
+        </div>
+
+       
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search students..."
+            >
+
+        </div>
+
+       
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Add Student</h2>
+
+                <span id="closeModal">&times;</span>
+
+            </div>
+
+            <form id="studentForm">
+
+                <input type="hidden" id="studentId">
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Phone"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="course"
+                    placeholder="Course"
+                    required
+                >
+
+                <button type="submit">
+                    Save Student
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='manage.js') }}"></script>
+
+</body>
+
+</html>
